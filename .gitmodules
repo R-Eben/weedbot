@@ -1,0 +1,9 @@
+[submodule "mocap4r2_ws/src/mocap4ros2_optitrack"]
+	path = mocap4r2_ws/src/mocap4ros2_optitrack
+	url = https://github.com/MOCAP4ROS2-Project/mocap4ros2_optitrack.git
+[submodule "mocap4r2_ws/src/mocap_msgs"]
+	path = mocap4r2_ws/src/mocap_msgs
+	url = https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git
+[submodule "seed_controller_ws/src/mocap4r2_msgs"]
+	path = seed_controller_ws/src/mocap4r2_msgs
+	url = https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git

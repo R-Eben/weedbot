@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Robot Launcher
+Comment=Start and stop the robot's ROS 2 programs
+Exec=/home/airlab/seed25/ros_packages/seed_controller_ws/install/robot_launcher/share/robot_launcher/desktop/start_robot_launcher.sh
+Icon=applications-engineering
+Terminal=false
+Categories=Development;

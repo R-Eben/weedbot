@@ -1,0 +1,46 @@
+# Robot launcher: one button per program.
+#
+# Each button opens a new terminal, sources the files under `source`, then runs
+# the program's command. To add a program, add an entry under `programs`.
+# With --symlink-install, edits here take effect the next time the launcher opens.
+
+# Sourced in every terminal before the command (gnome-terminal doesn't inherit
+# the launcher's environment, so this has to be explicit).
+source:
+  - /opt/ros/foxy/setup.bash
+  - ~/seed25/ros_packages/seed_controller_ws/install/setup.bash
+  - ~/realsense_ws/install/setup.bash
+
+# Wi-Fi mode buttons. Each mode is a saved NetworkManager connection
+# (list them with: nmcli connection show). Switching drops everyone connected
+# over Wi-Fi; if the new mode fails to come up, the robot goes back to the
+# network it was on. Remove this section to hide the Wi-Fi panel.
+wifi:
+  interface: wlan0
+  modes:
+    - name: Hotspot
+      connection: Hotspot
+      description: Robot broadcasts its own network, WEED_ROBOT.
+      reconnect: Join WEED_ROBOT, then ssh airlab@10.42.0.1
+    - name: Lab network
+      connection: UVMAirlab
+      description: Robot joins UVMAirlab.
+      reconnect: Join UVMAirlab, then reach the robot at its UVMAirlab address (shown in the Wi-Fi panel).
+
+# auto = gnome-terminal normally, xterm when connected over ssh -X.
+# Or name one: gnome-terminal, xterm
+terminal: auto
+
+programs:
+  - name: Optitrack Go To Goal
+    description: Go to go navigation using optitrack for positioning. Launches GUI used to visualize pose and set targets.
+    command: ros2 launch click_nav click_nav_launch.py
+  - name: RealSense camera
+    description: Starts D435i camera w/ depth + color, 15 fps
+    command: ros2 launch realsense2_camera rs_launch.py depth_module.profile:=640x480x15 rgb_camera.profile:=640x480x15 align_depth.enable:=true pointcloud.enable:=true
+  - name: Virtual Lidar
+    description: Horizontal slice of the depth camera at camera height, published on /scan. (Realsense camera must be started first)
+    command: "ros2 run depthimage_to_laserscan depthimage_to_laserscan_node --ros-args -r depth:=/camera/depth/image_rect_raw -r depth_camera_info:=/camera/depth/camera_info -p output_frame:=camera_link -p scan_height:=10 -p range_min:=0.3 -p range_max:=4.0"
+  - name: RViz
+    description: Launches RViz
+    command: "rviz2 -d /home/airlab/.rviz2/realsense_lidar.rviz"

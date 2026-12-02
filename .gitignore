@@ -1,0 +1,14 @@
+# colcon output (at workspace root, plus a stray copy that ended up in src/)
+/*/build/
+/*/install/
+/*/log/
+/seed_controller_ws/src/build/
+/seed_controller_ws/src/install/
+/seed_controller_ws/src/log/
+
+# Python
+__pycache__/
+*.pyc
+
+# Large binaries (torch wheel is >100 MB, over GitHub's limit)
+*.whl

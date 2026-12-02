@@ -1,0 +1,10 @@
+; Lets user airlab switch Wi-Fi connections (including starting the hotspot)
+; without a password, so the robot launcher's Wi-Fi buttons work over ssh -X too.
+; Install (Ubuntu 20.04, polkit 0.105):
+;   sudo cp 50-robot-launcher-wifi.pkla /etc/polkit-1/localauthority/50-local.d/
+[Robot launcher Wi-Fi switching]
+Identity=unix-user:airlab
+Action=org.freedesktop.NetworkManager.network-control;org.freedesktop.NetworkManager.wifi.share.protected;org.freedesktop.NetworkManager.wifi.share.open
+ResultAny=yes
+ResultInactive=yes
+ResultActive=yes
