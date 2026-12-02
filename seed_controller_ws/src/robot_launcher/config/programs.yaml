@@ -41,6 +41,13 @@ programs:
   - name: Virtual Lidar
     description: Horizontal slice of the depth camera at camera height, published on /scan. (Realsense camera must be started first)
     command: "ros2 run depthimage_to_laserscan depthimage_to_laserscan_node --ros-args -r depth:=/camera/depth/image_rect_raw -r depth_camera_info:=/camera/depth/camera_info -p output_frame:=camera_link -p scan_height:=10 -p range_min:=0.3 -p range_max:=4.0"
+  - name: OptiTrack TF
+    description: Publishes the robot's OptiTrack pose as TF odom -> base_link (needed by SLAM Toolbox). OptiTrack driver must be running on the server.
+    command: "ros2 run occupancy_mapping mocap_tf_node --ros-args -p rigid_body_name:=1 -p yaw_offset_deg:=-90.0"
+  - name: SLAM Toolbox
+    description: Builds an occupancy map on /map from /scan. Also publishes the static base_link -> camera_link offset set in this command. Needs RealSense camera, Virtual Lidar and OptiTrack TF running.
+    # Camera mount offset from base_link (m, rad). Edit these to match the robot.
+    command: "ros2 launch occupancy_mapping slam_launch.py camera_x:=0.0 camera_y:=0.0 camera_z:=0.0 camera_roll:=0.0 camera_pitch:=0.0 camera_yaw:=0.0"
   - name: RViz
     description: Launches RViz
     command: "rviz2 -d /home/airlab/.rviz2/realsense_lidar.rviz"
